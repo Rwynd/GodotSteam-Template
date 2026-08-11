@@ -1,0 +1,11 @@
+# Godot 4 cache folder
+.godot/
+
+# file-sync temp files (Syncthing / OneDrive)
+~*
+*.TMP
+
+# Windows / editor files
+Thumbs.db
+Desktop.ini
+*.tmp

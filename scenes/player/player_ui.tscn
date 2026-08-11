@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://73w0wu7fmtyi"]
+
+[ext_resource type="Script" uid="uid://bvktj8q4l6its" path="res://scenes/player/player_ui.gd" id="1_32d7b"]
+
+[node name="PlayerUI" type="CanvasLayer" unique_id=510531877]
+script = ExtResource("1_32d7b")
+
+[node name="Menu" type="Control" parent="." unique_id=867879191]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Menu" unique_id=1609608586]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/PanelContainer" unique_id=808867213]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="Menu/PanelContainer/MarginContainer" unique_id=2144823536]
+layout_mode = 2
+
+[node name="BodyRow" type="HBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox" unique_id=1030000001]
+layout_mode = 2
+
+[node name="LeftCol" type="VBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow" unique_id=1030000002]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="PlayerListLabel" type="Label" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol" unique_id=1030000003]
+layout_mode = 2
+text = "Players"
+
+[node name="PlayerScroll" type="ScrollContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol" unique_id=1030000014]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerList" type="VBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol/PlayerScroll" unique_id=1030000004]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BottomRow" type="HBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol" unique_id=1030000016]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ButtonInvite" type="Button" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol/BottomRow" unique_id=1030000015]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Invite"
+
+[node name="ButtonLeave" type="Button" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/LeftCol/BottomRow" unique_id=1304858954]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave"
+
+[node name="VSeparator" type="VSeparator" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow" unique_id=1030000005]
+layout_mode = 2
+
+[node name="RightCol" type="VBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow" unique_id=1030000006]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ChatLabel" type="Label" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol" unique_id=1030000007]
+layout_mode = 2
+text = "Chat"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol" unique_id=1030000008]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol/ScrollContainer" unique_id=1030000009]
+layout_mode = 2
+
+[node name="ChatBox" type="VBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol/ScrollContainer/MarginContainer" unique_id=1030000010]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ChatRow" type="HBoxContainer" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol" unique_id=1030000011]
+layout_mode = 2
+
+[node name="ChatInput" type="LineEdit" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol/ChatRow" unique_id=1030000012]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Type a message..."
+
+[node name="ButtonSend" type="Button" parent="Menu/PanelContainer/MarginContainer/RootVBox/BodyRow/RightCol/ChatRow" unique_id=1030000013]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Send"

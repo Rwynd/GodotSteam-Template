@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d3xjpsce47p4y"]
+
+[ext_resource type="PackedScene" uid="uid://cur2qfajt545d" path="res://scenes/ui/main_menu.tscn" id="1_0ay0p"]
+[ext_resource type="Script" uid="uid://dd3slraqq2boj" path="res://scenes/ui/main.gd" id="1_2p1s2"]
+[ext_resource type="PackedScene" uid="uid://ygab7g2v4ay2" path="res://scenes/environment/world.tscn" id="3_02nsg"]
+
+[node name="Main" type="Node" unique_id=1069590184]
+script = ExtResource("1_2p1s2")
+
+[node name="MainMenu" parent="." unique_id=545023863 instance=ExtResource("1_0ay0p")]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1426997183]
+_spawnable_scenes = PackedStringArray("uid://nvq0cna84ksu")
+spawn_path = NodePath("..")
+
+[node name="World" parent="." unique_id=2113806041 instance=ExtResource("3_02nsg")]
+
+[connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]

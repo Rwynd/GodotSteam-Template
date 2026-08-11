@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://nvq0cna84ksu"]
+
+[ext_resource type="Script" uid="uid://im0chvgq802g" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://73w0wu7fmtyi" path="res://scenes/player/player_ui.tscn" id="2_dovo2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ef45j"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ef45j"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ypl5r"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Nameplate:text")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=286118362]
+script = ExtResource("1_8afob")
+
+[node name="Meshbody" type="CollisionShape3D" parent="." unique_id=673950492]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ef45j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1791688421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_ef45j")
+
+[node name="Head" type="Node3D" parent="." unique_id=1007853393]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1781797614]
+unique_name_in_owner = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=358320963]
+replication_config = SubResource("SceneReplicationConfig_ypl5r")
+
+[node name="Nameplate" type="Label3D" parent="." unique_id=1438674221]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2956533, 0)
+billboard = 2
+
+[node name="PlayerUI" parent="." unique_id=510531877 instance=ExtResource("2_dovo2")]
